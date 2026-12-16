@@ -1,34 +1,39 @@
 "use client";
 
 import { useState } from "react";
-
 import AccountStep from "./components/AccountStep";
-
 import PersonalStep from "./components/PersonalStep";
-
 import ProfileStep from "./components/ProfileStep";
+import CompletedStep from "./components/CompletedStep";
+import Stepper from "./components/Stepper";
 
 export default function Home() {
   const [step, setStep] = useState(1);
-
   const [username, setUsername] = useState("");
-
   const [email, setEmail] = useState("");
-
   const [password, setPassword] = useState("");
-
   const [firstName, setFirstName] = useState("");
-
   const [lastName, setLastName] = useState("");
-
   const [gender, setGender] = useState("");
-
   const [birthdate, setBirthdate] = useState("");
-
   const [profilePicture, setProfilePicture] = useState(null);
 
+  function handleStartOver() {
+    setStep(1);
+    setUsername("");
+    setEmail("");
+    setPassword("");
+    setFirstName("");
+    setLastName("");
+    setGender("");
+    setBirthdate("");
+    setProfilePicture(null);
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-10 px-4 py-16">
+      <Stepper step={step} />
+
       {step === 1 && (
         <AccountStep
           username={username}
@@ -61,8 +66,19 @@ export default function Home() {
           profilePicture={profilePicture}
           setProfilePicture={setProfilePicture}
           onBack={() => setStep(2)}
+          onComplete={() => setStep(4)}
         />
       )}
-    </div>
+
+      {step === 4 && (
+        <CompletedStep
+          username={username}
+          firstName={firstName}
+          lastName={lastName}
+          profilePicture={profilePicture}
+          onStartOver={handleStartOver}
+        />
+      )}
+    </main>
   );
 }
