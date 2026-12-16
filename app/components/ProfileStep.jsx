@@ -19,7 +19,6 @@ export default function ProfileStep({
   onComplete,
 }) {
   const [error, setError] = useState("");
-  const [isDragging, setIsDragging] = useState(false);
 
   function handleFile(file) {
     if (!file) {
@@ -44,14 +43,6 @@ export default function ProfileStep({
     setProfilePicture(URL.createObjectURL(file));
   }
 
-  let dropClass =
-    "flex w-full cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center";
-
-  if (isDragging) {
-    dropClass =
-      "flex w-full cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-neutral-900 bg-neutral-100 p-8 text-center";
-  }
-
   return (
     <Card className="w-full max-w-[480px] rounded-xl text-sm shadow-sm [--card-spacing:--spacing(6)]">
       <CardHeader className="gap-1.5">
@@ -74,23 +65,9 @@ export default function ProfileStep({
             <User size={28} />
           )}
         </div>
-        <label
-          className={dropClass}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setIsDragging(false);
-            handleFile(e.dataTransfer.files[0]);
-          }}
-        >
+        <label className="flex w-full cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center">
           <CloudUpload size={22} className="text-neutral-500" />
-          <p className="text-sm font-medium text-foreground">
-            Click to upload or drag and drop
-          </p>
+          <p className="text-sm font-medium text-foreground">Click to upload</p>
           <p className="text-sm text-muted-foreground">
             PNG, JPG, or WEBP up to 5MB
           </p>
