@@ -21,6 +21,23 @@ import {
 } from "@/components/ui/select";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+const accountSchema = z.object({
+  firstName: z
+    .string()
+    .min(3, "First name 3 аас урт байх ёстой")
+    .max(20, "First name 20 аас урт байх ёсгүй"),
+  lastName: z
+    .string()
+    .min(3, "Last name 3 аас урт байх ёстой")
+    .max(20, "Last name 20 аас урт байх ёсгүй"),
+  gender: z.
+  birthdate: 
+});
+
 export default function PersonalStep({
   firstName,
   setFirstName,
@@ -33,32 +50,23 @@ export default function PersonalStep({
   onBack,
   onNext,
 }) {
-  const [error, setError] = useState("");
+  
 
-  function handleContinue() {
-    if (firstName.trim() === "") {
-      setError("Please enter your first name.");
-      return;
-    }
-
-    if (lastName.trim() === "") {
-      setError("Please enter your last name.");
-      return;
-    }
-
-    if (gender === "") {
-      setError("Please select a gender.");
-      return;
-    }
-
-    if (birthdate === "") {
-      setError("Please enter your birthdate.");
-      return;
-    }
-
-    setError("");
-    onNext();
+  function handleContinue(data) {
+    onNext(data);
   }
+  const {
+      register,
+      handleSubmit,
+      formState: { errors },
+    } = useForm({
+      resolver: zodResolver(accountSchema),
+      defaultValues: {
+        username: username,
+        email: email,
+        password: password,
+      },
+    });
 
   return (
     <Card className="w-full max-w-[480px] rounded-xl text-sm shadow-sm [--card-spacing:--spacing(6)]">
@@ -70,6 +78,7 @@ export default function PersonalStep({
           Step 2 of 3 — Tell us a bit about yourself.
         </CardDescription>
       </CardHeader>
+      <form action="" onSubmit={handleSubmit(handleContinue)}>
       <CardContent className="flex flex-col gap-5">
         <div className="flex gap-4">
           <div className="flex flex-1 flex-col gap-2">
@@ -79,8 +88,7 @@ export default function PersonalStep({
             <Input
               id="firstName"
               placeholder="Alex"
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
+              {...register("firstName")}
               className="h-10 bg-white px-3 text-sm md:text-sm"
             />
           </div>
@@ -91,8 +99,7 @@ export default function PersonalStep({
             <Input
               id="lastName"
               placeholder="Rivera"
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
+              {...register("lastName")}
               className="h-10 bg-white px-3 text-sm md:text-sm"
             />
           </div>
@@ -130,7 +137,6 @@ export default function PersonalStep({
             className="h-10 bg-white px-3 text-sm md:text-sm"
           />
         </div>
-        {error !== "" && <p className="text-sm text-destructive">{error}</p>}
       </CardContent>
       <CardFooter className="justify-between border-t">
         <Button
@@ -149,6 +155,7 @@ export default function PersonalStep({
           Continue <ArrowRight className="size-4" />
         </Button>
       </CardFooter>
+      </form>
     </Card>
   );
 }

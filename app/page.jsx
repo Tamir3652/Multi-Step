@@ -6,6 +6,7 @@ import PersonalStep from "./components/PersonalStep";
 import ProfileStep from "./components/ProfileStep";
 import CompletedStep from "./components/CompletedStep";
 import Stepper from "./components/Stepper";
+import { on } from "events";
 
 export default function Home() {
   const [step, setStep] = useState(1);
@@ -18,6 +19,17 @@ export default function Home() {
   const [birthdate, setBirthdate] = useState("");
   const [profilePicture, setProfilePicture] = useState(null);
 
+  const [User, setUser] = useState({
+    username: "",
+    email: "",
+    password: "",
+    firstName: "",
+    lastName: "",
+    gender: "",
+    birthdate: "",
+    profilePicture: null,
+  });
+
   function handleStartOver() {
     setStep(1);
     setUsername("");
@@ -28,6 +40,14 @@ export default function Home() {
     setGender("");
     setBirthdate("");
     setProfilePicture(null);
+  }
+
+  function onNext(data) {
+    setUser((prevUser) => ({
+      ...prevUser,
+      ...data,
+    }));
+    setStep((prevStep) => prevStep + 1);
   }
 
   return (
@@ -42,7 +62,7 @@ export default function Home() {
           setEmail={setEmail}
           password={password}
           setPassword={setPassword}
-          onNext={() => setStep(2)}
+          onNext={onNext}
         />
       )}
 
